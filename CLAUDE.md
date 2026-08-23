@@ -43,6 +43,7 @@ If the new Session number is a multiple of 10, add "maintenance due" to STATE `N
 | Restructure with zero behavior change | `.agent/workflows/refactor.md` |
 | Review a diff / PR | `.agent/workflows/review.md` |
 | Harness upkeep / maintenance due | `.agent/workflows/maintain.md` |
+| Debt/overengineering audit — STATE says `audit due`, or user asks | `.agent/workflows/audit.md` (read-only: files findings, never fixes) |
 | Bug/task to record for later, not fix now | One line in `.agent/ISSUES.md` (format in its header). |
 | Question or read-only analysis | Answer from MAP/PROJECT.md + targeted reads. Change nothing. Skip session END. |
 

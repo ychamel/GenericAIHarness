@@ -24,9 +24,14 @@ directive 5; just do it.)
 4. **Flag & issue triage** — collect `flag:` lines from the last 2 months of journal: still true →
    one ISSUES.md line each (urgent ones also get a STATE watch-out); dead → drop during rollup.
    Then scan ISSUES.md Open: close lines already fixed (check git log), merge duplicates, re-rank.
+   An area touched by 3+ sessions or repeat-flagged since the last audit → add
+   `audit due: <area> → workflows/audit.md` to STATE `Next:` (detection only; the audit is its own session).
 5. **Scratch** — delete `.agent/scratch/` files not referenced by STATE.
-6. **Report** (read-only): uncommitted drift, failing tests, anything smelling of rot you didn't fix.
-7. **Journal the sweep** — what was compacted/fixed/triaged, ≤4 lines.
+6. **Metrics ratchet** — one line in the sweep's journal entry: `metrics: <LOC> loc · <deps> deps ·
+   <public routes/exports> surface · <tests> tests`. Compare with the previous sweep's line:
+   surface growing much faster than shipped features → add `audit due` to STATE `Next:`.
+7. **Report** (read-only): uncommitted drift, failing tests, anything smelling of rot you didn't fix.
+8. **Journal the sweep** — what was compacted/fixed/triaged, ≤4 lines (metrics line included).
 
 Done — tick in your final message:
 - [ ] All budgets within cap (numbers shown)

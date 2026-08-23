@@ -21,6 +21,12 @@ Builder — write it so a session with zero other context could build from it (o
 2. Each non-obvious choice: ≥2 options, one tradeoff line each, then the pick and why. Prefer the
    complete, correct design over the quick one — complexity is acceptable when the Options
    section justifies it.
+   High-stakes choice (schema, dependency, public interface)? Optionally delegate option
+   generation to a blind subagent: brief = problem statement, PROJECT.md constraints, and the
+   request's own wording — assembled from those sources, never paraphrased from your draft, and
+   withholding the current design, DECISIONS.md, and your leaning. To stress-test *existing*
+   structure instead, brief an adversarial pass: full code access, mandate to argue for the
+   simpler design. Either way the subagent proposes; you decide with full context.
 3. The edge-case table is the completeness contract: every empty/boundary/failure/concurrency
    row filled in, or explicitly struck with a reason.
 4. Work plan: slices of ≤1 session, each leaving the repo green (builds, tests pass).
@@ -51,8 +57,11 @@ naming or pattern drift vs neighboring code · diff ≠ design (drift) · tests 
 Fix findings now; genuinely out-of-scope ones become ISSUES.md lines.
 
 ## 6 · Record & close
-DECISIONS.md line per lasting choice · MAP.md if structure changed · area doc for a new gnarly
-module (only if a future session would otherwise re-derive it) · design `Status: shipped`
+Delete pass first: what did this feature make obsolete (old routes, flags, helpers, docs)?
+Remove trivially-dead leftovers in this diff; anything needing its own removal work → one
+ISSUES.md line each. Never leave the old path in place silently.
+Then: DECISIONS.md line per lasting choice · MAP.md if structure changed · area doc for a new
+gnarly module (only if a future session would otherwise re-derive it) · design `Status: shipped`
 (move to designs/archive/ when confident) · journal entry · STATE.md rewritten.
 
 ## Done — copy into your final message and tick honestly
