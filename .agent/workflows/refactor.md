@@ -6,7 +6,8 @@ separately; never bundle the two in one diff.
 1. **Safety net** — tests covering the affected behavior are green right now. Uncovered? Write
    characterization tests FIRST: assert what the code currently does, even where that's ugly.
 2. **Plan** — an ordered list of mechanical moves (rename / extract / inline / move / dedupe),
-   each leaving the repo green. Post the list — that's the approval surface if the user is present.
+   each leaving the repo green. Post the list and wait for a go-ahead when the user can respond
+   (CLAUDE.md § User sync); proceed on it directly only when unattended.
 3. **Execute** — one move at a time: apply it everywhere (grep to enumerate every caller/import/
    config reference — never from recall), run tests, commit if permitted. Never bundle two moves.
 4. **Verify** — full suite green with test logic unmodified (mechanical renames inside tests are

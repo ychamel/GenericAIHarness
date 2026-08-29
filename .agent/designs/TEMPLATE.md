@@ -1,5 +1,5 @@
 # <NNN>: <title>
-Status: draft | approved | approved (self) | building | shipped | superseded by <NNN>
+Status: draft | approved (user) | approved (self — user unreachable) | building | shipped | superseded by <NNN>
 Date: <YYYY-MM-DD> · Session: S<n>
 
 ## Problem

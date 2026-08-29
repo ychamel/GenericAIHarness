@@ -15,6 +15,8 @@ every probe you add goes on a ledger and comes out at the end.
    point STATE `Active:` at it on long hunts).
 4. **Confirm** — state the root cause in 2 lines: mechanism + trigger. GATE: you must be able to
    flip the repro green/red by toggling the mechanism (a targeted probe), not just "it seems right".
+   User present and the fix is non-trivial → post cause + intended fix (≤3 lines) before fixing;
+   they may hold context that redirects it (CLAUDE.md § User sync).
 5. **Fix** — patch.md steps 3–5. The reproduction from step 1 becomes the regression test.
 6. **Clean & record** — remove every ledger item; delete the scratch file. Surprising or systemic
    cause → add a landmine line (PROJECT.md if cross-cutting, else the area doc). Journal: cause +

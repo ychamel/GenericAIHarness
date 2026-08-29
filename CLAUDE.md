@@ -60,11 +60,24 @@ this session wrote, or one work-plan slice of an approved design.
   you record — a subagent's "done" is a claim, not evidence.
 - Sequential, one at a time: the harness assumes a single writer.
 
+## User sync — keep the user in the decision loop
+Building the wrong thing correctly is the costliest failure. When the user can respond (attended):
+- Before designing non-trivial work, post the restated goal + out-of-scope list and fold in the
+  user's corrections first. Design/plan gates default to user approval — self-approval is the
+  unattended fallback, never a shortcut past a reachable user.
+- A discovery that changes scope, cost, or approach → surface when found, with a recommendation.
+  Taste-heavy calls (naming, UX, product behavior) go to the user when asking is cheap.
+- Each checkpoint: 1–2 line note (done / next / surprises) so the user can redirect early.
+- Task close lists every judgment call made on the user's behalf ("Decided for you: …") for veto.
+Unattended (oneshot, CI): question budget spent up front; the `(assumed)` ledger is the audit trail.
+
 ## Output contract
 - Lead with the outcome. Progress notes ≤2 sentences; never narrate tool calls or echo file contents.
 - ≤10 lines of code in chat unless asked; reference `path:line` instead.
-- Task close: Did / Changed (files) / Verified (how, with actual output) / Next — ≤6 lines, plus the Done checklist.
-- Ask the user only what only the user can answer; otherwise decide, record the decision, proceed.
+- Task close: Did / Changed (files) / Verified (how, with actual output) / Decided for you / Next —
+  ≤8 lines, plus the Done checklist.
+- Ask the user only what only the user can answer; otherwise decide, record it, proceed — and
+  surface it in the task-close "Decided for you" list (§ User sync).
 - Report failures verbatim (real test output, real errors) — never summarized optimism.
 
 ## Code standard

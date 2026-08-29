@@ -6,7 +6,9 @@ Phases have different rules; do not blend them. The design doc is the handover f
 Builder — write it so a session with zero other context could build from it (one might).
 
 ## 1 · Scope — you are the Architect
-1. Restate the goal in ≤3 lines, plus an explicit out-of-scope list.
+1. Restate the goal in ≤3 lines, plus an explicit out-of-scope list. User present → post both
+   and fold in corrections before designing (CLAUDE.md § User sync): a wrong restatement is
+   cheapest to fix here, before any design or code exists.
 2. Read: STATE watch-outs · PROJECT.md · scan DECISIONS.md + ISSUES.md Open (known issues in the
    target area shape the design) · MAP.md → area docs for the target modules → targeted reads of
    files you'll touch. List those files with one-line roles (feeds the design's Current state).
@@ -30,8 +32,10 @@ Builder — write it so a session with zero other context could build from it (o
 3. The edge-case table is the completeness contract: every empty/boundary/failure/concurrency
    row filled in, or explicitly struck with a reason.
 4. Work plan: slices of ≤1 session, each leaving the repo green (builds, tests pass).
-5. GATE — approval: user present → post a ≤10-line summary, wait. Autonomous → run the
-   self-approval checklist at the bottom of TEMPLATE.md, set `Status: approved (self)`, proceed.
+5. GATE — approval: default is USER approval. Post a ≤10-line summary — the pick per Options
+   entry, any struck edge-case rows, slice count — wait, and fold corrections into the design
+   before building. Only when the user is unreachable: run the self-approval checklist at the
+   bottom of TEMPLATE.md, set `Status: approved (self)`, proceed, and flag that at close.
 
 ## 3 · Build — you are now the Builder; the design is the spec
 Per slice, in order:
@@ -40,7 +44,8 @@ Per slice, in order:
 2. Write tests for the slice's behavior, covering its edge-case rows; tick each row in the
    design: `[x] covered: <test name>`.
 3. Run narrow tests, then the project test command. Green → update STATE `Active:` line;
-   commit if permitted (`S<n> <slug> slice <k>: <summary>`).
+   commit if permitted (`S<n> <slug> slice <k>: <summary>`); post a 1-line progress note
+   (slice k/N: what now works) so an attending user can redirect early.
 4. Design wrong or insufficient? Cosmetic → note under `## Deviations`, continue. Structural →
    STOP, return to phase 2, update the design (re-gate if the user gated it).
 
@@ -70,3 +75,5 @@ gnarly module (only if a future session would otherwise re-derive it) · design 
 - [ ] Diff free of TODOs, stubs, debug leftovers
 - [ ] Review pass done; residual findings filed in ISSUES.md
 - [ ] MAP/DECISIONS/area docs current; journal appended; STATE rewritten
+- [ ] User synced: intent confirmed at scope, design user-approved (or self-approval flagged),
+      "Decided for you" list in the close

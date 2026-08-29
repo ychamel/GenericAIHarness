@@ -17,7 +17,9 @@ never memory of a previous session.
    those verbatim as the rows. Phase 4 walks this table against the brief's wording.
 
 ## 1 · Question budget — spent here or never
-User reachable → ONE batched message with every truly undecidable question, now. Unattended
+User reachable → ONE batched message with every truly undecidable question, now — and include
+the `## Acceptance` table in it: corrections to those rows are the one cheap sync point this
+workflow gets before the close. Unattended
 run (benchmark/CI/no reply) → zero questions. Either way, every remaining gap: decide, write
 a DECISIONS.md line tagged `(assumed)`, proceed. That ledger is how the run is audited later.
 
