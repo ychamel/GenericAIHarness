@@ -23,12 +23,11 @@ Builder — write it so a session with zero other context could build from it (o
 2. Each non-obvious choice: ≥2 options, one tradeoff line each, then the pick and why. Prefer the
    complete, correct design over the quick one — complexity is acceptable when the Options
    section justifies it.
-   High-stakes choice (schema, dependency, public interface)? Optionally delegate option
-   generation to a blind subagent: brief = problem statement, PROJECT.md constraints, and the
-   request's own wording — assembled from those sources, never paraphrased from your draft, and
-   withholding the current design, DECISIONS.md, and your leaning. To stress-test *existing*
-   structure instead, brief an adversarial pass: full code access, mandate to argue for the
-   simpler design. Either way the subagent proposes; you decide with full context.
+   High-stakes choice (schema, dependency, public interface)? Use the required code-blind pair
+   agent (CLAUDE.md § Delegation) for an independent option pass. Include the user's request and
+   relevant PROJECT.md constraints as a natural-language brief; withhold your draft and leaning.
+   To stress-test existing code, use a separate code-aware review subagent with an explicit file
+   scope. Either subagent proposes; you decide with full context.
 3. The edge-case table is the completeness contract: every empty/boundary/failure/concurrency
    row filled in, or explicitly struck with a reason.
 4. Work plan: slices of ≤1 session, each leaving the repo green (builds, tests pass).

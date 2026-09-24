@@ -50,15 +50,42 @@ If the new Session number is a multiple of 10, add "maintenance due" to STATE `N
 Each workflow states an exit test; when on the fence, start with the lighter workflow.
 
 ## Delegation  <!-- only if your tool can spawn subagents; otherwise ignore this section -->
-Subagents keep this context small on large tasks. Delegate only work whose spec already lives in
-files: read-only exploration (returns conclusions, never file contents), `review.md` on a diff
-this session wrote, or one work-plan slice of an approved design.
-- Briefs are self-contained: goal, exact files/design sections to read, what to return. A
-  subagent inherits no chat context — if it would need to ask questions, don't delegate yet.
-- Subagents never touch harness state (STATE/journal/DECISIONS/ISSUES/MAP, session END); they
-  change only code, tests, and scratch, then report. You verify (run the tests yourself) and
-  you record — a subagent's "done" is a claim, not evidence.
-- Sequential, one at a time: the harness assumes a single writer.
+### Pair-programmer — required for every task
+For every task, including a short answer, ask one advisory pair subagent to challenge your
+developing answer, plan, or implementation before you settle it. Keep the task moving: allow one
+normal response turn, then continue if it is unavailable or delayed. Its feedback is advice, not an
+approval gate or veto.
+
+Start it with isolated context and no workspace or tools where the platform supports that. Give
+it a bounded brief containing the user's request, goal, scope, verified constraints or project
+facts summarized in plain language, your current answer or plan if one has emerged, and the
+feedback you want. For an independent options pass, omit your draft and leaning. Never include
+code, snippets, diffs, file contents, or raw tool output. If tool access cannot be disabled,
+explicitly direct it not to use tools or inspect the repository. It may use only the brief and your
+plain-language answers to its questions; it must not open files, inspect code or diffs, or ask
+another agent to do so.
+
+The pair should ask you clarifying questions when needed; otherwise it should challenge
+assumptions and offer concrete alternatives, edge cases, risks, and useful checks. It does not
+implement or verify changes, and it reports to you rather than the user. If the scope is
+insufficient, it asks you for clarification instead of exploring. You own decisions and verify
+claims against the project. A pair question is not a veto: use User sync when only the user can
+resolve an ambiguity.
+
+At a meaningful checkpoint, give the same pair subagent a plain-language progress summary and ask
+what may have been missed. It can assess only that summary; its response is not implementation
+verification. For a short task, include the proposed answer or outcome in the initial brief and
+combine both checks into one concise review. If subagents are unavailable, continue without one.
+
+### Other subagent work
+The pair role is advisory and code-blind. Workflow-specific exploration, implementation, and
+diff-review handoffs are separate roles and may inspect only the files their brief authorizes.
+Use them only where the active workflow calls for them. Briefs are self-contained: goal, exact
+files/design sections to read or change, and what to return. Such subagents never touch harness
+state (STATE/journal/DECISIONS/ISSUES/MAP, session END). The main agent verifies their work and
+records outcomes; a subagent's "done" is a claim, not evidence.
+
+Run subagents sequentially, one at a time: the harness assumes a single writer.
 
 ## User sync — keep the user in the decision loop
 Building the wrong thing correctly is the costliest failure. When the user can respond (attended):
